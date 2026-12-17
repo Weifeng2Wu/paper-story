@@ -1,0 +1,5 @@
+# diagnostic on 1000 XSum BART beam5 outputs, 1,412 entity tokens annotated by two annotators (kappa 0.81)
+bucket_copy_entropy,n_entity_tokens,hallucinated_pct
+low (<0.5),811,6.2
+mid (0.5-1.5),355,21.4
+high (>1.5),246,47.6

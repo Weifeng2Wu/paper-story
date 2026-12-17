@@ -1,0 +1,8 @@
+agent,success_rate
+GPT-5,41.2
+Claude-Sonnet-4.5,39.8
+Gemini-2.5-Pro,35.1
+Qwen3-235B,27.4
+Llama-4-Maverick,19.6
+DeepSeek-V3.1,25.9
+Human (spreadsheet professionals; 120-task subset),88.7

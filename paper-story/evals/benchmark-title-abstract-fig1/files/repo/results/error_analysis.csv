@@ -1,0 +1,7 @@
+# 300 failed GPT-5 trajectories, manually categorized
+error_type,pct
+step correct but uses stale value from an earlier step (state drift),44
+wrong formula / function,21
+misread table layout,17
+gave up / tool error,10
+other,8

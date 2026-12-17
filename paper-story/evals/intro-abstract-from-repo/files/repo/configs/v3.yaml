@@ -1,0 +1,5 @@
+mode: ecd
+span_source: spacy_trf
+alpha: adaptive
+alpha_fn: sigmoid(4*(H_copy-1.0))
+beam: 5

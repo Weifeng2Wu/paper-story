@@ -1,0 +1,2 @@
+[2027-01-08 10:22] cfg=v3 data=xsum model=bart-large n=11334
+[2027-01-08 11:40] ROUGE-L=37.42 entP=81.93 halluc=18.07 latency_rel=1.14

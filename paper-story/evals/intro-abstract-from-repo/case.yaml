@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: intro-abstract-from-repo
+expected_outcome: |
+  abstract.tex and intro.tex for an ACL paper, built from the repo's evidence. The story centres on the
+  copy-entropy observation (hallucinated entities concentrate where the copy distribution is flat), which
+  answers the "incremental over CAD" criticism. Every number matches the result files, internal codes stay out
+  of the text, the small ROUGE-L drop on CNN/DM is not hidden behind an unscoped claim, and the writing reads
+  like an accepted paper rather than a template.
+context:
+  scaffold_script: place-files.sh

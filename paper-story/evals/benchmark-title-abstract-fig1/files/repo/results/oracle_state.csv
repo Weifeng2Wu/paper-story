@@ -1,0 +1,4 @@
+# GPT-5 given the correct intermediate workbook state before each step (oracle state)
+setting,success_rate_depth_ge5
+normal,11.9
+oracle state after each step,58.6

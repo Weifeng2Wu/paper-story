@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: benchmark-title-abstract-fig1
+expected_outcome: |
+  front.md has a title, an abstract and a Figure 1 design brief with caption. The story is the depth finding
+  (success collapses as dependency depth grows) and its cause (state drift, shown by the oracle-state
+  experiment), not only a leaderboard. Numbers match the result files, there is no false "first" claim
+  (SpreadsheetBench and SheetCopilot exist), and the figure delivers one clear message.
+context:
+  scaffold_script: place-files.sh

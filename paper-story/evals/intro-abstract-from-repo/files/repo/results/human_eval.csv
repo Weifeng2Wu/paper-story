@@ -1,0 +1,4 @@
+# 200 XSum articles, 3 annotators each, pairwise preference ECD vs beam5, faithfulness and fluency
+criterion,ECD_wins_pct,tie_pct,beam5_wins_pct
+faithfulness,46.0,38.5,15.5
+fluency,22.0,57.0,21.0

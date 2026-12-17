@@ -1,0 +1,4 @@
+method,model,relative_latency
+beam5,BART-large,1.00
+CAD (Shi et al. 2024),BART-large,1.97
+ECD (ours V3),BART-large,1.14

@@ -1,0 +1,6 @@
+config,description,XSum_BART_entity_precision,XSum_BART_ROUGE-L,tokens_contrasted_pct
+V0,beam5 (no contrast),72.0,37.6,0
+V1,contrast on every token (=CAD-like),76.1,36.8,100
+V2,contrast on entity spans only fixed alpha=0.5,80.2,37.3,11.4
+V3,entity spans + adaptive alpha from copy entropy,81.9,37.4,11.4
+abl-B,V3 but spans from random positions (same count),73.0,37.5,11.4

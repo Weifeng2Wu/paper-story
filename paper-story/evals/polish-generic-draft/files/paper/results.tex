@@ -1,0 +1,16 @@
+% Table 1 in the paper (Qwen2.5-Math-7B, 3 seeds, mean)
+\begin{table}[t]
+\caption{Accuracy (\%) and rollouts used. Std over 3 seeds in parentheses.}
+\label{tab:main}
+\begin{tabular}{lccccc}
+Method & MATH500 & AIME24 & AMC23 & OlympiadBench & Rollouts \\
+GRPO & 68.9 (0.4) & 26.7 (1.9) & 62.5 (1.2) & 38.2 (0.6) & 1.00$\times$ \\
+DAPO & 69.4 (0.5) & 27.5 (2.1) & 64.0 (1.0) & 39.0 (0.5) & 1.00$\times$ \\
+Static curriculum & 69.9 (0.3) & 27.1 (1.6) & 63.1 (1.4) & 38.8 (0.7) & 1.00$\times$ \\
+VarSel (ours) & 71.8 (0.4) & 30.2 (2.4) & 67.5 (1.1) & 41.3 (0.5) & 0.63$\times$ \\
+\end{tabular}
+\end{table}
+% Fig 3: fraction of prompts with zero reward variance (all-correct or all-wrong among 8 rollouts)
+% at step 200: GRPO 58%, VarSel 19%.
+% Theorem 1 (Sec 3.2): expected gradient norm of GRPO for a prompt is proportional to sqrt(p(1-p)), p = pass rate.
+% No significance test was run. AIME24 has 30 problems; 30.2 vs 27.5 = under 1 problem per seed.

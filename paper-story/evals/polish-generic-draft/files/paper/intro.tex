@@ -1,0 +1,18 @@
+\section{Introduction}
+
+In recent years, large language models (LLMs) have achieved remarkable success across a wide range of tasks, revolutionizing the landscape of artificial intelligence~\cite{brown2020gpt3,touvron2023llama}. With the rapid development of LLMs, reinforcement learning from verifiable rewards (RLVR) has emerged as a powerful paradigm for enhancing reasoning capabilities, attracting increasing attention from both academia and industry~\cite{shao2024grpo,guo2025r1}.
+
+However, existing RLVR methods suffer from several limitations, hindering their effectiveness in real-world scenarios. Specifically, they treat all prompts equally, leading to inefficient training. Moreover, many prompts are either too easy or too hard, providing no learning signal. Furthermore, prior curriculum methods~\cite{bengio2009curriculum,team2025kimi} rely on static difficulty estimates, failing to adapt to the evolving policy.
+
+To address these challenges, we propose \textbf{VarSel}, a novel and effective framework that seamlessly integrates variance-aware prompt selection into RLVR training, enabling efficient and robust reasoning improvement. VarSel consists of three key components: M1 (rollout variance estimator), M2 (online bandit selector) and M3 (budget reallocation), which work synergistically to unlock the full potential of RLVR.
+
+Extensive experiments demonstrate the superiority of VarSel. On MATH500, VarSel achieves 71.8\% accuracy compared to 68.9\% for GRPO, 69.4\% for DAPO and 69.9\% for the static curriculum, while on AIME24 it reaches 30.2\% versus 26.7\%, 27.5\% and 27.1\%, on AMC23 it obtains 67.5\% versus 62.5\%, 64.0\% and 63.1\%, and on OlympiadBench it gets 41.3\% versus 38.2\%, 39.0\% and 38.8\%, using 37\% fewer rollouts (Exp-C). VarSel significantly outperforms all baselines.
+
+Our contributions are summarized as follows:
+\begin{itemize}
+    \item We propose VarSel, a novel framework for efficient RLVR training.
+    \item We design three key components M1, M2 and M3 that work synergistically.
+    \item We conduct extensive experiments demonstrating the state-of-the-art performance of VarSel.
+\end{itemize}
+
+The rest of this paper is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:method} presents VarSel. Section~\ref{sec:exp} reports experiments, and Section~\ref{sec:conclusion} concludes the paper.

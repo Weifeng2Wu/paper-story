@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: polish-generic-draft
+expected_outcome: |
+  intro_revised.tex is a specific, checkable ICML introduction: stock openers, filler and the roadmap are gone,
+  the zero-variance / sqrt(p(1-p)) insight from the author notes is the centre of the story, the gap against DAPO
+  and static curricula is stated with its cause, the results paragraph keeps a few accurate numbers instead of
+  the whole table, internal codes are removed, citation keys survive, and claims are calibrated (no unsupported
+  "significantly" or "state-of-the-art").
+context:
+  scaffold_script: place-files.sh
