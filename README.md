@@ -19,13 +19,22 @@ Give it your code repository and results. It writes the introduction, abstract, 
 
 <img src="assets/corpus.svg" width="100%" alt="Corpus: 2,444 papers across five venues">
 
-## Why paper-story
+## Two core ideas
 
-- **Learned from what top papers actually do.** Where the gap goes, how the insight is stated, how many numbers an intro carries, what each venue prefers: all measured on 2,444 accepted papers.
-- **Writes straight from your repository.** It reads result tables, logs and notes. Every number in the paper traces back to your repo; no data or citation is ever made up.
-- **Removes the AI tone.** "In recent years…", "a novel and effective framework", "extensive experiments demonstrate" are replaced by a concrete problem, concrete numbers and a stated insight.
-- **Checks your draft line by line.** The bundled checker compares your draft with 2,401 accepted papers and reports every issue with its line number and a fix.
-- **Finds what reviewers would find.** An independent review pass before submission catches missing related work, overclaims and inconsistent numbers.
+### 1. Storytelling learned from top-venue papers
+
+From 2,444 oral and spotlight papers we measured how accepted papers tell their story: the gap before the method, an explicit insight, few and well-chosen numbers in the intro, and a structure that fits the target venue. paper-story builds your introduction, abstract, title and Figure 1 this way, and replaces AI boilerplate such as "In recent years…" or "a novel and effective framework" with a concrete problem, concrete numbers and a stated insight.
+
+### 2. Every sentence can be verified
+
+paper-story reads the real experimental results in your repository: result tables, logs, configs and notes. It records every number, setting and limitation in an evidence ledger before it writes.
+
+- Every number in the paper traces back to your repository; no data is made up.
+- A missing citation is written as a visible `\cite{TODO-…}`; no reference is invented.
+- A result that holds only for one model or dataset says so in the sentence that states it.
+- Every limitation is listed, and you decide how the paper handles it.
+
+Two checks back this up: the checker compares your draft with 2,401 accepted papers sentence by sentence and reports line numbers, and a reviewer-style pass before submission looks for missing related work, overclaims and inconsistent numbers.
 
 ## Before and after
 
