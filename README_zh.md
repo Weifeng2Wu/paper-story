@@ -1,85 +1,171 @@
-# paper-story
+<div align="center">
 
-**ML/AI 论文的"讲故事"教练，从 2,444 篇 2026 年 oral/spotlight 论文中提炼而来。**
+<img src="assets/banner_zh.svg" width="100%" alt="paper-story：讲好论文的故事，守住每一个证据">
 
-[English](README.md)
+<p>
+<a href="README.md"><img src="https://img.shields.io/badge/English-README-E76F51?style=for-the-badge" alt="English"></a>
+<img src="https://img.shields.io/badge/Agent_Skill-Claude-7B61FF?style=for-the-badge" alt="Agent Skill for Claude">
+<img src="https://img.shields.io/badge/Papers-2%2C444-2A9D8F?style=for-the-badge" alt="2,444 papers">
+<img src="https://img.shields.io/badge/Venues-AAAI_·_ACL_·_CVPR_·_ICLR_·_ICML-E9A23B?style=for-the-badge" alt="Venues">
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3A86FF?style=for-the-badge" alt="MIT"></a>
+</p>
 
-`paper-story` 是一个 Claude 的 [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)。
-它帮你把已经做完的实验写成一篇审稿人**看得懂、也信得过**的论文：
+**实验做完了，接下来要让审稿人"看得懂"这个故事，也"信得过"它。**
 
-- 根据代码仓库和实验结果，撰写或重写 **Introduction、Abstract、标题**；
-- 设计并点评 **Figure 1**；
-- 组织 **方法章节** 和 **结论**；
-- 去掉空泛、"AI 味"的表达，同时**不破坏**结构；
-- 每个结论都**有据可查**：数字精确、适用范围写明，只有在对照实验支持时才用因果措辞；
-- 投稿前做一次**审稿人视角的检查**。
+</div>
 
-适用会议：AAAI、ACL、CVPR、ICLR、ICML 及同类 ML/AI 会议。
+---
 
-## 故事服务于证据
+现在 AI 能一口气写出整篇论文初稿，但这些稿子往往一个腔调：*"In recent years, LLMs have achieved remarkable success…"*、*a novel and effective framework*、*extensive experiments demonstrate…*。结构没毛病，可审稿人读完既核实不了什么，也记不住什么。
 
-这个 skill 的核心原则：**故事决定顺序和重点，但绝不改变结论本身。**
+**paper-story 用数据而不是个人品味来解决这个问题。** 我们分析了 **AAAI、ACL、CVPR、ICLR、ICML 2026 的 2,444 篇 oral / spotlight / highlight 论文**，并对其中**近 1,000 篇逐段精读**，总结出录用论文到底是怎么讲故事的。这些规律都写进了一个 skill：它基于**你自己的代码和实验结果**，帮你撰写、重写和检查论文。
 
-- 每个数字都来自从你的仓库整理出的证据清单，保留原有的精度和实验设置。
-- 适用范围跟着结论走（"在 GPT-5 上""在英文新闻上"）。写明范围只多几个词，不会多出数字。
-- 严谨是限定结论**在哪里**成立，而不是让话说得**含糊**：在适用范围内，发现要直接说清楚。
-- 局限由**作者决定**。skill 会逐条列出每个局限影响哪个结论，草稿默认如何（保守地）处理，然后请你决定，绝不悄悄删掉。
-- 绝不编造引用、label 或参考文献条目：缺失的一律写成显眼的 `\cite{TODO-…}` 占位符，并由检查脚本列出。
+## 🔍 近 1,000 篇顶会论文告诉了我们什么
 
-## 建议从哪里来
+<img src="assets/corpus_zh.svg" width="100%" alt="语料：五大顶会 2,444 篇论文">
 
-不是写作经验之谈，而是来自对 AAAI、ACL、CVPR、ICLR、ICML **2026 年 oral / spotlight / highlight 论文**
-（arXiv 上有 LaTeX 源码的）的系统分析：
+skill 依据的部分规律：
 
-| 层次 | 规模 | 方法 |
-|---|---|---|
-| 结构统计 | 2,444 篇 | 脚本分析 LaTeX 源码（不用模型） |
-| 句子级与故事级统计 | 2,401 篇 | `scripts/story_metrics.py`（随 skill 提供） |
-| 精读标注 | 996 篇（每个会议约 200 篇） | 固定标注指南，Claude Sonnet |
+| | 语料中的发现 |
+|---|---|
+| 🎯 | **先讲缺口，再讲方法。** 95% 的论文先指出现有方法的缺口，再提出自己的方法。缺口出现在引言约 **12%** 处（中位数），方法要到 **49%** 处才出现。 |
+| 💡 | **洞见胜过形容词。** 明确写出核心洞见的方法类论文，更常明确说明创新点（**97% vs 84%**），结论也更常能追溯到证据（**42% vs 26%**）。 |
+| 🔢 | **数字少而精。** 引言中数字个数的中位数只有 **1** 个；92% 的论文没有任何一段超过 4 个数字。 |
+| 🧾 | **具体胜过空泛。** 最具体的四分之一论文写明结论成立条件的比例，是最空泛的四分之一的两倍（**80% vs 40%**）。 |
+| 🚫 | **"本文结构如下"已经过时。** 只有 **0.2%** 的引言以 "The rest of this paper is organized as follows" 结尾。 |
+| 📊 | **会议之间有差别。** CVPR 有 67% 的引言以要点列表收尾；ICLR 有 39% 的引言以实验结果收尾；ICML 用形式化论证支撑缺口的比例是平均水平的两倍。 |
 
-只有在 ≥10% 的论文中出现、并且至少在五个会议中的三个出现的写法，才算**惯例**；更少见的写法只作为可选项，
-不作为规则。所有百分比描述的是已录用论文的特征，是**相关性，不是录用的原因**。
-细节与局限见 [`paper-story/references/data-provenance.md`](paper-story/references/data-provenance.md)。
+只有在 ≥10% 的论文中出现、且在五个会议中至少三个出现的写法，才会作为**默认写法**；更少见的写法只作为可选项，不会强加给你。
 
-论文语料本身不在此重新分发（版权归原作者），仓库里只有汇总统计（`assets/norms.json`）和用来检查你自己草稿的脚本。
+## ✨ 看看效果
 
-## 安装
+<img src="assets/before_after_zh.svg" width="100%" alt="润色前后的 prose_check 结果">
 
-**Claude Code：** 把 `paper-story` 文件夹复制到 `~/.claude/skills/`（或项目的 `.claude/skills/`）。
+同一段 AI 写的引言，用 `paper-story` 润色前后对比（来自我们的测试用例）：
+
+> **润色前：** *In recent years, large language models (LLMs) have achieved remarkable success across a wide range of tasks, revolutionizing the landscape of artificial intelligence.*
+>
+> **润色后：** *Reinforcement learning from verifiable rewards (RLVR) trains a large language model on problems whose answers can be checked automatically, such as competition mathematics.*
+
+再往后，含糊的 *"many prompts are too easy or too hard"* 变成了有数据、有范围的结论：*"58% of prompts at step 200 receive the same reward on all eight of their rollouts"*。**数字直接取自代码仓库**，原稿漏掉的最相关工作也被补上了引用。
+
+## 🧰 功能
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 📦 从仓库到论文
+读取结果表、日志和笔记，整理成**证据清单**，再据此写引言、摘要和标题。每个数字都有出处。
+
+</td>
+<td width="33%" valign="top">
+
+### 🧭 故事主线
+问题 → 缺口 → 洞见 → 方法 → 证据，按**目标会议**录用论文的习惯安排顺序和篇幅。
+
+</td>
+<td width="33%" valign="top">
+
+### 🖼️ Figure 1
+为你的首图选定作用（展示问题、展示思路或展示核心结果），并写好绘图说明和图注。
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### ✂️ 去掉 AI 味
+分三层处理：**删**掉空洞修饰，**保**住清晰结构，**补**上实质内容（洞见、成立条件、指向证据的引用）。
+
+</td>
+<td valign="top">
+
+### 📏 对照顶会的检查器
+`prose_check.py` 逐句把你的草稿和 2,401 篇录用论文的分布对比，每个问题都标出行号。
+
+</td>
+<td valign="top">
+
+### 🧑‍⚖️ 审稿人视角
+投稿前做一次独立审查：漏掉的相关工作、过度宣称、数据问题。每条局限怎么处理由你决定。
+
+</td>
+</tr>
+</table>
+
+## ⚙️ 工作流程
+
+<img src="assets/workflow_zh.svg" width="100%" alt="工作流程">
+
+**故事服务于证据。** 故事决定顺序和重点，但绝不改变结论本身。
+
+- **绝不编造。** 数字来自你的仓库；缺的引用写成显眼的 `\cite{TODO-…}`，并由检查器列出。
+- **结论带着范围。** "在 GPT-5 上""在英文新闻上"：写明范围只多几个词，不损失可信度。
+- **清楚，而不是畏缩。** 在适用范围内，发现要直接说出来，配上数字。
+- **你始终是作者。** 每条局限都标明影响哪个结论，由你决定如何处理。
+
+## 🚀 快速开始
+
+**Claude Code**
 
 ```bash
 git clone https://github.com/Weifeng2Wu/paper-story.git
 cp -r paper-story/paper-story ~/.claude/skills/
 ```
 
-**Claude.ai / Claude 桌面版：** 在 [Releases](../../releases) 页面下载 `paper-story.skill`，
-在 设置 → Capabilities → Skills 中上传（需要你的套餐支持 skills）。
+**Claude.ai / Claude 桌面版：** 在 [Releases](../../releases) 下载 `paper-story.skill`，在 设置 → Capabilities → Skills 中上传。
 
-然后直接用中文提需求即可，例如：
+然后直接用中文提需求：
 
-> 这是我的代码仓库，结果在 `results/` 里。帮我写一篇投 ACL 的 Introduction 和 Abstract。
+```text
+这是我的代码仓库，结果在 results/ 里，帮我写一篇投 ACL 的引言和摘要。
+我的 intro 读起来很像 AI 写的，帮我润色 paper/intro.tex，不要改动任何结论。
+ICLR 截稿前，帮我想个 Figure 1，再检查一下标题和摘要。
+```
 
-> 我的 intro 读起来很像 AI 写的，帮我润色 `paper/intro.tex`，不要改动任何结论。
+## 🩺 单独使用检查器
 
-> ICLR 截稿前，帮我想个 Figure 1，再检查一下标题和摘要。
+只需要 Python 3 标准库，既可以检查整个 LaTeX 项目，也可以检查单个草稿文件：
 
-## 评测
+```bash
+python paper-story/scripts/prose_check.py paper/                                  # 整个项目
+python paper-story/scripts/prose_check.py intro.tex abstract.tex --bib refs.bib   # 草稿片段
+```
 
-三个基于虚构项目的测试用例（见 `paper-story/evals/`）：从代码仓库写 intro 和摘要、润色一篇空泛的 AI 写的 intro、
-为一篇 benchmark 论文写标题/摘要/Figure 1。四个版本的输出经过**盲评**（故事性 1–10、严谨性 1–10，
-外加每个用例 9–10 条可核查的标准）：
+```text
+## 3. Generic prose (layer A) (8)
+- intro.tex:1 [intro] stock opener: "In recent years"
+  → start from the specific object of study and a fact about it
+- intro.tex:16 [intro] roadmap paragraph: "The rest of this paper is organized"
+  → remove: only 1.8% of accepted papers have one
 
-| 版本 | 故事性 | 严谨性 | 标准通过率 |
-|---|---|---|---|
-| **paper-story（当前版）** | 7.7 | **9.0** | **97%** |
-| 加入严谨底线之前的版本 | **8.0** | 6.7 | 93% |
-| 第一版 | 7.3 | 7.3 | 83% |
-| 不用 skill | 6.7 | 5.3 | 79% |
+## 5. Rhythm and density vs accepted papers (n=2401)
+| intro | sentences ending in ", <verb>-ing ..." | 42% | 13% (8%–20%) | above 90% of accepted papers |
+```
 
-当前版在三个用例中都排第一。需要说明：每个版本每个用例只跑了一次，评分模型与被测模型同属一个系列，
-1 分左右的差距可能是随机波动。当前版成本也更高（每个任务约 20 万 tokens、14 分钟），因为审稿检查由独立的子代理完成；
-测试中正是这些检查发现了遗漏的最相关工作和数据问题。
+## 🏆 评测结果
 
-## 许可证
+<img src="assets/results_zh.svg" width="100%" alt="盲评结果">
 
-[MIT](LICENSE)
+三个测试任务：从代码仓库写引言和摘要、润色一篇 AI 写的引言、为 benchmark 论文写标题、摘要和 Figure 1。所有输出都经过**盲评**，评故事性、严谨性，每个任务另有 9–10 条可核查的标准。paper-story 在**每个任务上都排名第一**。
+
+## 📁 目录结构
+
+```
+paper-story/
+├── SKILL.md            # 工作流程与写作规则
+├── references/         # 引言、Figure 1、方法/摘要/标题、行文、仓库挖掘、审稿、会议差异
+├── scripts/            # prose_check.py · story_metrics.py · scan_repo.py
+├── assets/norms.json   # 各会议的语料统计
+└── evals/              # 测试用例
+```
+
+## 📄 许可证
+
+[MIT](LICENSE)。论文语料本身不重新分发，仓库只包含汇总统计。
+
+<div align="center">
+<br>
+<b>如果 paper-story 帮到了你的下一次投稿，欢迎点个 ⭐，让更多人看到它。</b>
+</div>

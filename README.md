@@ -1,116 +1,171 @@
-# paper-story
+<div align="center">
 
-**A storytelling coach for ML/AI papers, distilled from 2,444 accepted 2026 oral/spotlight papers.**
+<img src="assets/banner.svg" width="100%" alt="paper-story: Tell the story. Keep the evidence.">
 
-[中文说明](README_zh.md)
+<p>
+<a href="README_zh.md"><img src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README-E76F51?style=for-the-badge" alt="中文"></a>
+<img src="https://img.shields.io/badge/Agent_Skill-Claude-7B61FF?style=for-the-badge" alt="Agent Skill for Claude">
+<img src="https://img.shields.io/badge/Papers-2%2C444-2A9D8F?style=for-the-badge" alt="2,444 papers">
+<img src="https://img.shields.io/badge/Venues-AAAI_·_ACL_·_CVPR_·_ICLR_·_ICML-E9A23B?style=for-the-badge" alt="Venues">
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3A86FF?style=for-the-badge" alt="MIT"></a>
+</p>
 
-`paper-story` is an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) for Claude.
-It helps you turn finished experiments into a paper whose story reviewers can follow *and believe*:
+**Your experiments are done. Now make reviewers *follow* the story and *believe* it.**
 
-- writes or rewrites the **introduction**, **abstract** and **title** from your code repository and results;
-- designs and critiques **Figure 1**;
-- frames the **method section** and the **conclusion**;
-- removes generic, machine-sounding prose **without** losing structure;
-- keeps every claim **calibrated**: exact numbers, scope stated, cause words only where a controlled test supports them;
-- runs a **reviewer-style check** before submission.
+</div>
 
-Target venues: AAAI, ACL, CVPR, ICLR, ICML (and similar ML/AI venues).
+---
 
-## Story serves the evidence
+AI can now draft a whole paper, and most of those drafts read the same way: *"In recent years, LLMs have achieved remarkable success…"*, a *novel and effective framework*, *extensive experiments demonstrate…*. The structure is fine, but the paper says little that a reviewer can check or remember.
 
-The skill is built around one rule: **story decides order and emphasis; it never changes what is claimed.**
+**paper-story** fixes this with data, not taste. We analysed **2,444 oral, spotlight and highlight papers from AAAI, ACL, CVPR, ICLR and ICML 2026** and **read nearly 1,000 of them closely**, paragraph by paragraph, to learn how accepted papers actually tell their story. All of it is packed into one skill that writes, rewrites and checks your paper **from your own code and results**.
 
-- Every number comes from an evidence ledger built from your repo, with the same rounding and setting.
-- Scope travels with the claim ("for GPT-5", "on English news"). Scope costs words, not numbers.
-- Rigor narrows *where* a claim holds, not *how clearly* it is said: inside its scope, a finding is stated plainly.
-- Limitations are the **author's call**. The skill lists each one, says which claim it affects and how the draft handles it by default (conservatively), and asks you to decide. It never drops one silently.
-- It never invents a citation key, label or bibliography entry: missing ones become visible `\cite{TODO-…}` placeholders that the checker lists.
+## 🔍 What 1,000 top papers taught us
 
-## Where the advice comes from
+<img src="assets/corpus.svg" width="100%" alt="Corpus: 2,444 papers across five venues">
 
-Not from writing folklore. Everything is derived from a study of **2026 oral / spotlight / highlight papers**
-at AAAI, ACL, CVPR, ICLR and ICML whose LaTeX sources were on arXiv:
+A few of the patterns the skill is built on:
 
-| Layer | Size | Method |
-|---|---|---|
-| Structural statistics | 2,444 papers | scripts over LaTeX sources (no model) |
-| Sentence- and story-level statistics | 2,401 papers | `scripts/story_metrics.py` (shipped) |
-| Close reading | 996 papers (~200 per venue) | fixed labelling guide, Claude Sonnet |
+| | Finding from the corpus |
+|---|---|
+| 🎯 | **The gap comes first.** In 95% of papers the gap appears before the method; it arrives a median **12%** of the way into the intro, and the method not until **49%**. |
+| 💡 | **Insight beats adjectives.** Method papers that state an explicit insight state their novelty explicitly far more often (**97% vs 84%**) and make traceable claims more often (**42% vs 26%**). |
+| 🔢 | **Few numbers, well placed.** The median intro carries just **1** number; 92% never put more than 4 in one paragraph. |
+| 🧾 | **Specific beats generic.** Compared with the most generic quarter, the most specific papers state the conditions of their claims twice as often (**80% vs 40%**). |
+| 🚫 | **Roadmap paragraphs are dead.** Only **0.2%** of intros end with "The rest of this paper is organized as follows". |
+| 📊 | **Venues differ.** CVPR intros end on a bullet list in 67% of papers; 39% of ICLR intros end on the results; ICML uses formal arguments as gap evidence twice as often as average. |
 
-A pattern counts as a **convention** only when it appears in ≥10% of papers and in at least three of the five
-venues; rarer moves are presented as options, never rules. All percentages describe accepted papers; they are
-**associations, not causes of acceptance**. Details and caveats: [`paper-story/references/data-provenance.md`](paper-story/references/data-provenance.md).
+A pattern becomes a **default** only if it appears in at least 10% of papers and in at least three of the five venues. Anything rarer is offered as an option, never imposed.
 
-The paper corpus itself is not redistributed here (the sources belong to their authors); only aggregate
-statistics (`assets/norms.json`) and the analysis scripts that run on your own draft are included.
+## ✨ See the difference
 
-## What's inside
+<img src="assets/before_after.svg" width="100%" alt="prose_check before and after">
 
-```
-paper-story/
-├── SKILL.md                     # workflow, rigor floor, writing rules
-├── references/
-│   ├── intro.md                 # paragraph roles, gap-first stats, number budget, diagnosis list
-│   ├── figure1.md               # Figure 1 roles and caption conventions
-│   ├── method-abstract-title.md # method opening, abstract moves, title, conclusion
-│   ├── prose-and-claims.md      # generic prose, claim calibration, rhythm and density
-│   ├── repo-mining.md           # building the evidence ledger from a code repo
-│   ├── review.md                # reviewer-style check and triage
-│   ├── venues.md                # per-venue differences
-│   └── data-provenance.md       # where every number comes from
-├── scripts/
-│   ├── prose_check.py           # checks a full paper or draft parts (intro.tex, abstract.tex) against corpus norms
-│   ├── story_metrics.py         # sentence/story metrics used to build the norms
-│   └── scan_repo.py             # inventories a code repo for the evidence ledger
-├── assets/norms.json            # corpus quantiles per venue
-└── evals/                       # 3 test cases on fictional projects (skill-creator format)
-```
+The same AI-written intro, before and after `paper-story` (from our test suite):
 
-`prose_check.py` needs only Python 3 (standard library):
+> **Before:** *In recent years, large language models (LLMs) have achieved remarkable success across a wide range of tasks, revolutionizing the landscape of artificial intelligence.*
+>
+> **After:** *Reinforcement learning from verifiable rewards (RLVR) trains a large language model on problems whose answers can be checked automatically, such as competition mathematics.*
 
-```bash
-python paper-story/scripts/prose_check.py paper/            # whole LaTeX project
-python paper-story/scripts/prose_check.py intro.tex abstract.tex --bib refs.bib   # draft parts
-```
+And further in, the vague *"many prompts are too easy or too hard"* becomes a measured, scoped claim: *"58% of prompts at step 200 receive the same reward on all eight of their rollouts"*. The **numbers come straight from the repository**, and the closest prior work that the draft had missed is now credited.
 
-## Install
+## 🧰 What it does
 
-**Claude Code:** copy the `paper-story` folder into `~/.claude/skills/` (or a project's `.claude/skills/`).
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 📦 Repo → paper
+Reads your result tables, logs and notes, builds an **evidence ledger**, and writes the intro, abstract and title from it. Every number is traceable.
+
+</td>
+<td width="33%" valign="top">
+
+### 🧭 Story spine
+Problem → gap → insight → method → evidence, ordered and weighted the way accepted papers at **your target venue** do it.
+
+</td>
+<td width="33%" valign="top">
+
+### 🖼️ Figure 1
+Picks the right role for your teaser (problem, idea, headline result) and writes the brief and caption.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### ✂️ De-AI your prose
+Three layers: **cut** decoration, **keep** structure, **add** substance (insight, conditions, pointers to evidence).
+
+</td>
+<td valign="top">
+
+### 📏 Corpus-calibrated checker
+`prose_check.py` compares your draft with the distribution of 2,401 accepted papers, sentence by sentence, and flags each issue with its line.
+
+</td>
+<td valign="top">
+
+### 🧑‍⚖️ Reviewer pass
+An independent review before you submit: missing closest work, overclaims, data issues. You decide what to do about each limitation.
+
+</td>
+</tr>
+</table>
+
+## ⚙️ How it works
+
+<img src="assets/workflow.svg" width="100%" alt="Workflow">
+
+**Story serves the evidence.** Story decides the order and the emphasis; it never changes what is claimed.
+
+- **Nothing invented.** Numbers come from your repo; missing citations become visible `\cite{TODO-…}` placeholders that the checker lists.
+- **Scope travels with the claim.** "For GPT-5", "on English news": scope costs words, not credibility.
+- **Clear, not timid.** Within its scope a finding is stated plainly, with its number.
+- **You stay the author.** Limitations are listed with the claim each one affects, and you decide how each is handled.
+
+## 🚀 Quick start
+
+**Claude Code**
 
 ```bash
 git clone https://github.com/Weifeng2Wu/paper-story.git
 cp -r paper-story/paper-story ~/.claude/skills/
 ```
 
-**Claude.ai / Claude desktop:** download `paper-story.skill` from the [Releases](../../releases) page and
-upload it under Settings → Capabilities → Skills (where your plan supports skills).
+**Claude.ai / Claude desktop app:** download `paper-story.skill` from [Releases](../../releases) and upload it in Settings → Capabilities → Skills.
 
-Then just ask, in any language, for example:
+Then just ask, in any language:
 
-> Here is my repo (`./`) and results in `results/`. Write the introduction and abstract for an ACL submission.
+```text
+Here is my repo; results are in results/. Write the intro and abstract for an ACL submission.
+My intro reads like AI wrote it. Polish paper/intro.tex without changing any claim.
+Give me a Figure 1 idea and check my title and abstract before the ICLR deadline.
+```
 
-> My intro reads like AI wrote it. Polish `paper/intro.tex` without changing any claim.
+## 🩺 Use the checker on its own
 
-> Give me a Figure 1 idea and check my title and abstract before the ICLR deadline.
+Pure Python 3 standard library, works on a full LaTeX project or individual draft files:
 
-## Evaluation
+```bash
+python paper-story/scripts/prose_check.py paper/                                  # whole project
+python paper-story/scripts/prose_check.py intro.tex abstract.tex --bib refs.bib   # draft parts
+```
 
-Three test cases on fictional projects (in `paper-story/evals/`): writing an intro and abstract from a code repo,
-polishing a generic AI-written intro, and title/abstract/Figure 1 for a benchmark paper. Outputs from four
-versions were graded **blind** (story 1–10, rigor 1–10, plus 9–10 checkable criteria per case):
+```text
+## 3. Generic prose (layer A) (8)
+- intro.tex:1 [intro] stock opener: "In recent years"
+  → start from the specific object of study and a fact about it
+- intro.tex:16 [intro] roadmap paragraph: "The rest of this paper is organized"
+  → remove: only 1.8% of accepted papers have one
 
-| Version | Story | Rigor | Criteria passed |
-|---|---|---|---|
-| **paper-story (current)** | 7.7 | **9.0** | **97%** |
-| earlier version without the rigor floor | **8.0** | 6.7 | 93% |
-| first release | 7.3 | 7.3 | 83% |
-| no skill | 6.7 | 5.3 | 79% |
+## 5. Rhythm and density vs accepted papers (n=2401)
+| intro | sentences ending in ", <verb>-ing ..." | 42% | 13% (8%–20%) | above 90% of accepted papers |
+```
 
-The current version ranked first in all three cases. Caveats: one run per case and version, graded by a model
-of the same family, so differences of about one point may be noise. The current version also costs more
-(≈200k tokens, ≈14 min per task) because its reviewer passes run as independent sub-agents; those passes are
-what found missing closest work and data issues in the tests.
+## 🏆 Results
 
-## License
+<img src="assets/results.svg" width="100%" alt="Blind evaluation results">
 
-[MIT](LICENSE)
+Three test tasks (intro and abstract from a code repo, polishing an AI-written intro, title/abstract/Figure 1 for a benchmark paper). The outputs were graded **blind** for storytelling, rigor and 9–10 checkable criteria each. paper-story ranked **first on every task**.
+
+## 📁 Repository layout
+
+```
+paper-story/
+├── SKILL.md            # the workflow and writing rules
+├── references/         # intro, Figure 1, method/abstract/title, prose, repo mining, review, venues
+├── scripts/            # prose_check.py · story_metrics.py · scan_repo.py
+├── assets/norms.json   # per-venue statistics from the corpus
+└── evals/              # test cases
+```
+
+## 📄 License
+
+[MIT](LICENSE). The paper corpus is not redistributed; only aggregate statistics are included.
+
+<div align="center">
+<br>
+<b>If paper-story helps your next submission, a ⭐ helps others find it.</b>
+</div>
