@@ -41,16 +41,6 @@
 
 含糊的 "many prompts are either too easy or too hard" 变成了 "**58% of prompts at step 200 receive the same reward on all eight of their rollouts**"，数字直接取自实验结果。原稿漏掉的三篇最相关工作也补上了引用。
 
-## 评测
-
-<img src="assets/results_zh.svg" width="100%" alt="盲评结果">
-
-在三个典型写作任务上做盲评（从代码仓库写引言和摘要、润色 AI 写的引言、为 benchmark 论文写标题摘要和 Figure 1），paper-story **全部排名第一**。和不用 skill 的同一个模型相比：
-
-- 严谨性 **9.0 分**，对比 5.3 分；
-- 评分标准通过率 **97%**，对比 79%；
-- 故事性 **7.7 分**，对比 6.7 分。
-
 ## 工作方式
 
 <img src="assets/workflow_zh.svg" width="100%" alt="工作流程">

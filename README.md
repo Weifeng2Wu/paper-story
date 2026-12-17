@@ -41,16 +41,6 @@ After:
 
 The vague "many prompts are either too easy or too hard" became "**58% of prompts at step 200 receive the same reward on all eight of their rollouts**", taken directly from the results. Three closely related papers that the draft had missed are now cited.
 
-## Results
-
-<img src="assets/results.svg" width="100%" alt="Blind evaluation results">
-
-In a blind evaluation on three typical writing tasks (intro and abstract from a code repo, polishing an AI-written intro, title, abstract and Figure 1 for a benchmark paper), paper-story **ranked first on every task**. Against the same model without the skill:
-
-- rigor **9.0** vs 5.3;
-- criteria passed **97%** vs 79%;
-- storytelling **7.7** vs 6.7.
-
 ## How it works
 
 <img src="assets/workflow.svg" width="100%" alt="Workflow">
